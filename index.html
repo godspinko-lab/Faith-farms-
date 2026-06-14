@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faith Farms — Raised with Care. Eaten with Joy.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep: #1a3d2b;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --green-mist: #d8f3dc;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --white: #ffffff;
+      --cream: #fdfaf4;
+      --text-dark: #111a14;
+      --text-mid: #3d5440;
+      --text-light: #6b8f72;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(26,61,43,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo svg { width: 44px; height: 44px; }
+    .nav-brand { font-family: var(--ff-display); font-size: 1.2rem; color: var(--gold-light); letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold); color: var(--green-deep);
+      padding: 0.5rem 1.2rem; border-radius: 2px;
+      font-weight: 600; font-size: 0.82rem; text-decoration: none;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-deep) 0%, #0f2a1a 60%, #1a3d2b 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(82,183,136,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold); font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; border-radius: 20px;
+      margin-bottom: 1.8rem; font-weight: 500;
+    }
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-sub {
+      font-family: var(--ff-display);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--green-light);
+      font-style: italic; margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    .hero p {
+      max-width: 560px; font-size: 1rem;
+      color: rgba(255,255,255,0.7); line-height: 1.7;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--gold); color: var(--green-deep);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 2px;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.4); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+    /* ── LOGO SVG ── */
+    .hero-logo-wrap { margin-bottom: 2rem; }
+    .hero-logo-wrap svg { width: 140px; height: 140px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--green-deep); margin-bottom: 1rem;
+    }
+    .section-body {
+      font-size: 1rem; color: var(--text-mid);
+      line-height: 1.8; max-width: 580px;
+    }
+
+    /* ── STORY ── */
+    .story { background: var(--white); }
+    .story-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .story-image {
+      position: relative;
+    }
+    .story-img-main {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--green-mist), #b7e4c7);
+      border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-img-main svg { width: 100px; opacity: 0.3; }
+    .story-badge-float {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--green-deep); color: var(--gold-light);
+      padding: 1.5rem; border-radius: 4px; text-align: center;
+      font-family: var(--ff-display);
+    }
+    .story-badge-float .big { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+    .story-badge-float .small { font-size: 0.75rem; letter-spacing: 0.08em; opacity: 0.8; }
+    .story-text { padding-top: 1rem; }
+    .story-quote {
+      font-family: var(--ff-display);
+      font-size: 1.3rem; font-style: italic;
+      color: var(--green-mid); line-height: 1.6;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.2rem; margin: 1.5rem 0;
+    }
+    .story-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--green-mist); color: var(--green-deep);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.35rem 0.9rem; border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--cream); }
+    .products-inner { max-width: 1200px; margin: 0 auto; }
+    .products-header { text-align: center; margin-bottom: 3.5rem; }
+    .products-header .section-body { margin: 0 auto; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .product-card {
+      background: var(--white); border-radius: 4px;
+      overflow: hidden; border: 1px solid rgba(26,61,43,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,61,43,0.12); }
+    .product-img {
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .product-img.live { background: linear-gradient(135deg, #b7e4c7, #74c69d); }
+    .product-img.dressed { background: linear-gradient(135deg, #ffe8a3, #f0d080); }
+    .product-img.bulk { background: linear-gradient(135deg, #d8b4fe, #c084fc, #a855f7); background: linear-gradient(135deg, #c9e4ca, #52b788); }
+    .product-img-label {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--green-deep); color: var(--gold-light);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border-radius: 20px;
+    }
+    .product-body { padding: 1.5rem; }
+    .product-body h3 {
+      font-family: var(--ff-display);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--green-deep); margin-bottom: 0.5rem;
+    }
+    .product-body p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1rem; }
+    .product-cta {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--green-mid); text-decoration: none;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px; transition: color 0.2s;
+    }
+    .product-cta:hover { color: var(--gold); }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--green-deep); }
+    .gallery-inner { max-width: 1200px; margin: 0 auto; }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-header .section-label { color: var(--gold-light); }
+    .gallery-header .section-title { color: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 0.75rem;
+    }
+    .gallery-item {
+      border-radius: 3px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .gallery-item:hover { transform: scale(1.02); z-index: 1; }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: 3/4; }
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-item.square { aspect-ratio: 1; }
+    .gallery-item-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.75rem; letter-spacing: 0.06em;
+      padding: 1rem 0.75rem 0.6rem;
+      text-transform: uppercase; font-weight: 500;
+    }
+    .gi-1 { background: linear-gradient(135deg, #1a3d2b, #2d6a4f); }
+    .gi-2 { background: linear-gradient(135deg, #2d5a1b, #52b788); }
+    .gi-3 { background: linear-gradient(135deg, #3a5c2a, #74c69d); }
+    .gi-4 { background: linear-gradient(135deg, #1a3d2b, #0d2117); }
+    .gi-5 { background: linear-gradient(135deg, #2a4a1e, #4a9e6b); }
+    .gi-6 { background: linear-gradient(135deg, #1e3828, #3a7a50); }
+
+    /* ── WHY US ── */
+    .why { background: var(--cream); }
+    .why-inner { max-width: 1200px; margin: 0 auto; }
+    .why-header { text-align: center; margin-bottom: 3.5rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .why-card {
+      text-align: center; padding: 2.5rem 2rem;
+      border: 1px solid rgba(26,61,43,0.1);
+      border-radius: 4px; background: var(--white);
+      transition: border-color 0.2s;
+    }
+    .why-card:hover { border-color: var(--gold); }
+    .why-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green-mist);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; font-size: 1.6rem;
+    }
+    .why-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--green-deep); margin-bottom: 0.6rem;
+    }
+    .why-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── DELIVERY ── */
+    .delivery { background: var(--green-deep); padding: 5rem 5%; }
+    .delivery-inner {
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .delivery .section-label { color: var(--gold-light); }
+    .delivery .section-title { color: var(--white); margin-bottom: 1rem; }
+    .delivery p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+    .delivery-options { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .delivery-option {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px; padding: 1.5rem 2rem;
+      text-align: center; flex: 1; min-width: 200px;
+    }
+    .delivery-option .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .delivery-option h4 { color: var(--gold-light); font-family: var(--ff-display); font-size: 1rem; margin-bottom: 0.4rem; }
+    .delivery-option p { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin: 0; }
+
+    /* ── ORDER FORM ── */
+    .order { background: var(--white); }
+    .order-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+    .order-left .section-body { margin-bottom: 2rem; }
+    .contact-options { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-opt {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem; border-radius: 4px;
+      border: 1px solid rgba(26,61,43,0.1);
+      text-decoration: none; color: var(--text-dark);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-opt:hover { border-color: var(--green-mid); background: var(--green-mist); }
+    .contact-opt .c-icon { font-size: 1.5rem; }
+    .contact-opt .c-text strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--green-deep); }
+    .contact-opt .c-text span { font-size: 0.8rem; color: var(--text-light); }
+
+    .form-card {
+      background: var(--cream); border-radius: 4px;
+      padding: 2.5rem; border: 1px solid rgba(26,61,43,0.1);
+    }
+    .form-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.4rem; color: var(--green-deep);
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-mid); letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1px solid rgba(26,61,43,0.15);
+      border-radius: 2px; background: var(--white);
+      font-family: var(--ff-body); font-size: 0.92rem;
+      color: var(--text-dark); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-mid); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; padding: 0.9rem;
+      background: var(--green-deep); color: var(--white);
+      border: none; border-radius: 2px;
+      font-family: var(--ff-body); font-size: 0.88rem;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--green-mid); }
+    .form-note { font-size: 0.75rem; color: var(--text-light); text-align: center; margin-top: 0.75rem; line-height: 1.5; }
+    .success-msg {
+      display: none; text-align: center; padding: 2rem;
+      color: var(--green-mid);
+    }
+    .success-msg .check { font-size: 3rem; margin-bottom: 1rem; }
+    .success-msg h4 { font-family: var(--ff-display); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .success-msg p { font-size: 0.88rem; color: var(--text-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a1f12; color: rgba(255,255,255,0.6);
+      padding: 4rem 5% 2rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand { }
+    .footer-brand .brand-name {
+      font-family: var(--ff-display); font-size: 1.4rem;
+      color: var(--gold-light); margin: 0.75rem 0 0.5rem;
+    }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      color: var(--white); font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold-light); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.78rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      background: #25d366; color: white;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--green-deep); padding: 1.5rem 5%;
+        gap: 1.2rem; border-bottom: 1px solid rgba(201,168,76,0.2);
+      }
+      .story-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .story-badge-float { right: 0; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 2; }
+      .why-grid { grid-template-columns: 1fr; }
+      .order-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; aspect-ratio: 16/9; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- Inline logo SVG -->
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#c9a84c" stroke-width="2.5"/>
+      <!-- Rooster body -->
+      <ellipse cx="50" cy="58" rx="18" ry="22" fill="#2d6a4f"/>
+      <!-- Neck -->
+      <ellipse cx="50" cy="38" rx="10" ry="14" fill="#2d6a4f"/>
+      <!-- Head -->
+      <circle cx="50" cy="27" r="10" fill="#3a7a50"/>
+      <!-- Eye -->
+      <circle cx="53" cy="25" r="2.5" fill="#0a1f12"/>
+      <circle cx="54" cy="24.2" r="0.8" fill="white"/>
+      <!-- Beak -->
+      <polygon points="57,27 63,25 57,30" fill="#c9a84c"/>
+      <!-- Comb -->
+      <path d="M44,18 Q46,11 49,17 Q51,10 53,17 Q56,9 57,17 Q53,20 50,19 Q47,20 44,18Z" fill="#c0392b"/>
+      <!-- Wattle -->
+      <ellipse cx="57" cy="32" rx="4" ry="5" fill="#c0392b" opacity="0.85"/>
+      <!-- Neck feathers detail -->
+      <path d="M40,36 Q44,30 48,34" fill="none" stroke="#52b788" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M40,40 Q43,33 47,37" fill="none" stroke="#52b788" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M60,36 Q56,30 52,34" fill="none" stroke="#52b788" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M60,40 Q57,33 53,37" fill="none" stroke="#52b788" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Tail feathers -->
+      <path d="M50,76 Q30,82 25,95 Q38,88 50,82" fill="#1a3d2b"/>
+      <path d="M50,76 Q70,82 75,95 Q62,88 50,82" fill="#1a3d2b"/>
+    </svg>
+    <span class="nav-brand">Faith Farms</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+  <a href="#order" class="nav-cta">Place Order</a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-logo-wrap">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="rgba(201,168,76,0.12)" stroke="#c9a84c" stroke-width="2"/>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+      <ellipse cx="50" cy="60" rx="20" ry="24" fill="#2d6a4f"/>
+      <ellipse cx="50" cy="39" rx="11" ry="15" fill="#2d6a4f"/>
+      <circle cx="50" cy="27" r="11" fill="#3a7a50"/>
+      <circle cx="54" cy="25" r="3" fill="#0a1f12"/>
+      <circle cx="55.2" cy="23.8" r="1" fill="white"/>
+      <polygon points="58,27 65,25 58,31" fill="#c9a84c"/>
+      <path d="M43,17 Q46,9 50,16 Q52,8 55,16 Q58,8 59,16 Q54,20 50,19 Q46,20 43,17Z" fill="#c0392b"/>
+      <ellipse cx="59" cy="33" rx="4.5" ry="5.5" fill="#c0392b" opacity="0.85"/>
+      <path d="M38,37 Q43,29 48,34" fill="none" stroke="#74c69d" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38,42 Q42,34 47,39" fill="none" stroke="#74c69d" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M62,37 Q57,29 52,34" fill="none" stroke="#74c69d" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M62,42 Q58,34 53,39" fill="none" stroke="#74c69d" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M50,80 Q28,88 22,98 Q36,90 50,84" fill="#1a3d2b"/>
+      <path d="M50,80 Q72,88 78,98 Q64,90 50,84" fill="#1a3d2b"/>
+      <!-- Circular text -->
+      <path id="topArc" d="M 12,50 A 38,38 0 0,1 88,50" fill="none"/>
+      <text font-family="Georgia, serif" font-size="7.5" font-weight="bold" fill="#c9a84c" letter-spacing="3">
+        <textPath href="#topArc" startOffset="8%">FAITH FARMS · AKWA IBOM</textPath>
+      </text>
+      <path id="botArc" d="M 12,52 A 38,38 0 0,0 88,52" fill="none"/>
+      <text font-family="Georgia, serif" font-size="6.5" fill="rgba(201,168,76,0.7)" letter-spacing="2.5">
+        <textPath href="#botArc" startOffset="12%">· RAISED WITH CARE ·</textPath>
+      </text>
+    </svg>
+  </div>
+  <div class="hero-badge">Akwa Ibom's Finest Poultry</div>
+  <h1>Where Every Bird is<br/><span>Raised with Love.</span></h1>
+  <p class="hero-sub">Eaten with Joy.</p>
+  <p>Organic, free-range meat birds — live or dressed — grown right here in Akwa Ibom by a family that takes pride in every single bird we raise.</p>
+  <div class="hero-actions">
+    <a href="#order" class="btn-primary">Place an Order</a>
+    <a href="#story" class="btn-secondary">Our Story</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="story-image">
+      <div class="story-img-main">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="38" fill="#52b788" opacity="0.2"/>
+          <ellipse cx="40" cy="50" rx="20" ry="25" fill="#2d6a4f" opacity="0.4"/>
+          <circle cx="40" cy="28" r="14" fill="#2d6a4f" opacity="0.4"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:0.25;">🐓</div>
+      </div>
+      <div class="story-badge-float">
+        <div class="big">100%</div>
+        <div class="small">Organic &<br/>Natural</div>
+      </div>
+    </div>
+    <div class="story-text">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">A Nigerian Mum Who Means Business</h2>
+      <p class="section-body">Faith Farms is the kind of farm that could only exist because someone truly cared. It was built by a mother — Mrs. Faith — with her hands, her heart, and the steady support of her husband and children.</p>
+      <div class="story-quote">"We didn't just want to sell chicken. We wanted to give Akwa Ibom families the cleanest, most delicious birds they've ever tasted."</div>
+      <p class="section-body">Every bird on this farm is raised organically — no shortcuts, no harmful additives. That's why when you eat Faith Farms chicken, you taste the difference. It's not just food. It's a family's promise to you.</p>
+      <p class="section-body" style="margin-top:1rem;">We're a small family business with a big mission: to become Akwa Ibom's most trusted name in fresh, healthy poultry — one household at a time.</p>
+      <div class="story-tags">
+        <span class="tag">🌿 Organically Raised</span>
+        <span class="tag">👨‍👩‍👧‍👦 Family Owned</span>
+        <span class="tag">📍 Akwa Ibom</span>
+        <span class="tag">🐓 Meat Birds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="products-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Fresh from Our Farm to Your Table</h2>
+      <p class="section-body">We raise one thing — meat birds — and we raise them right. Available live or fully dressed, for individuals and bulk buyers alike.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img live">
+          <span style="font-size:3.5rem;">🐓</span>
+          <div class="product-img-label">Available Now</div>
+        </div>
+        <div class="product-body">
+          <h3>Live Birds</h3>
+          <p>Healthy, organically raised broiler chickens. Ready for pickup at the farm or delivered live to your location within Akwa Ibom.</p>
+          <a href="#order" class="product-cta">Order Live Birds →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img dressed">
+          <span style="font-size:3.5rem;">🍗</span>
+          <div class="product-img-label">Ready to Cook</div>
+        </div>
+        <div class="product-body">
+          <h3>Dressed Chicken</h3>
+          <p>Freshly slaughtered and cleaned to your preference. You get table-ready meat — no stress, just pure flavour straight from Faith Farms.</p>
+          <a href="#order" class="product-cta">Order Dressed →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bulk">
+          <span style="font-size:3.5rem;">📦</span>
+          <div class="product-img-label">Wholesale</div>
+        </div>
+        <div class="product-body">
+          <h3>Bulk / Wholesale</h3>
+          <p>Supplying restaurants, caterers, event planners, and resellers across Akwa Ibom. Contact us directly for wholesale pricing and arrangements.</p>
+          <a href="#order" class="product-cta">Enquire for Bulk →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="section-label">Life on the Farm</div>
+      <h2 class="section-title" style="color:var(--white)">A Glimpse Inside Faith Farms</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall gi-1">
+        <span style="font-size:4rem;opacity:0.4;">🐓</span>
+        <div class="gallery-item-label">Our Broilers</div>
+      </div>
+      <div class="gallery-item wide gi-2">
+        <span style="font-size:4rem;opacity:0.4;">🌿</span>
+        <div class="gallery-item-label">The Farm Facility</div>
+      </div>
+      <div class="gallery-item square gi-3">
+        <span style="font-size:3rem;opacity:0.4;">🏡</span>
+        <div class="gallery-item-label">Bird Housing</div>
+      </div>
+      <div class="gallery-item square gi-4">
+        <span style="font-size:3rem;opacity:0.4;">🍗</span>
+        <div class="gallery-item-label">Ready to Deliver</div>
+      </div>
+      <div class="gallery-item square gi-5">
+        <span style="font-size:3rem;opacity:0.4;">🌾</span>
+        <div class="gallery-item-label">Organic Feed</div>
+      </div>
+      <div class="gallery-item square gi-6">
+        <span style="font-size:3rem;opacity:0.4;">😊</span>
+        <div class="gallery-item-label">Happy Customers</div>
+      </div>
+    </div>
+    <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:1.5rem;font-style:italic;">Gallery photos coming soon — real farm photography in progress.</p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-header">
+      <div class="section-label">Why Faith Farms</div>
+      <h2 class="section-title">The Difference You Can Taste</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h3>Organically Raised</h3>
+        <p>No growth hormones, no harmful additives. Our birds are raised on clean, natural feed — which is exactly why the flavour is incomparable.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👨‍👩‍👧‍👦</div>
+        <h3>Family Run, Personally Accountable</h3>
+        <p>This isn't a factory farm. It's a mother and her family who stake their name on every bird they sell. That means higher standards. Every time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📍</div>
+        <h3>Local & Fresh</h3>
+        <p>Based in Akwa Ibom, we deliver within the state so your chicken arrives fresh — not frozen, not stored. From our farm to your kitchen.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Retail & Wholesale</h3>
+        <p>Whether you're a family buying for the week or a caterer ordering in bulk, we've got you covered with flexible options and fair pricing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚚</div>
+        <h3>Flexible Pickup & Delivery</h3>
+        <p>Come to the farm yourself, or let us bring it to you. We accommodate both — just let us know what works when you place your order.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>Real Human Service</h3>
+        <p>Have questions? You'll speak to an actual person — not a bot. We're always available on WhatsApp and respond quickly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery">
+  <div class="delivery-inner">
+    <div class="section-label">Getting Your Order</div>
+    <h2 class="section-title">Delivery & Pickup</h2>
+    <p>We serve households, restaurants, caterers, and resellers across Akwa Ibom. Pick the option that works for you.</p>
+    <div class="delivery-options">
+      <div class="delivery-option">
+        <div class="icon">🚚</div>
+        <h4>Home Delivery</h4>
+        <p>We bring the birds to you anywhere within Akwa Ibom. Delivery charges may apply based on distance.</p>
+      </div>
+      <div class="delivery-option">
+        <div class="icon">🏡</div>
+        <h4>Farm Pickup</h4>
+        <p>Come see the farm yourself and take home your order. You know exactly where your chicken comes from.</p>
+      </div>
+      <div class="delivery-option">
+        <div class="icon">💳</div>
+        <h4>Payment</h4>
+        <p>Bank transfer to our account. Simple, fast, and secure. Account details provided on order confirmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="order-inner">
+    <div class="order-left">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Place Your Order</h2>
+      <p class="section-body">Fill the form and we'll reach out to confirm your order details, quantity, pricing, and delivery. Or if you prefer, message us directly on WhatsApp.</p>
+      <div class="contact-options" style="margin-top:2rem;">
+        <a href="https://wa.me/2349043114041?text=Hello%20Faith%20Farms!%20I'd%20like%20to%20place%20an%20order." class="contact-opt" target="_blank">
+          <span class="c-icon">💬</span>
+          <div class="c-text">
+            <strong>WhatsApp Us Directly</strong>
+            <span>09043114041 — Quick replies guaranteed</span>
+          </div>
+        </a>
+        <a href="tel:+2349043114041" class="contact-opt">
+          <span class="c-icon">📞</span>
+          <div class="c-text">
+            <strong>Call Us</strong>
+            <span>09043114041</span>
+          </div>
+        </a>
+      </div>
+      <p style="margin-top:2rem;font-size:0.8rem;color:var(--text-light);">For wholesale enquiries, please mention it in your message and we'll discuss pricing and minimum quantities directly.</p>
+    </div>
+    <div class="order-right">
+      <div class="form-card">
+        <h3>Order Request Form</h3>
+        <div id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="e.g. Chioma" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="e.g. Okon" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="08012345678" />
+          </div>
+          <div class="form-group">
+            <label>Bird Type</label>
+            <select id="birdType">
+              <option value="">Select type...</option>
+              <option value="live">Live Birds</option>
+              <option value="dressed">Dressed Chicken</option>
+              <option value="both">Both (Live & Dressed)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity (Number of birds)</label>
+            <input type="number" id="quantity" placeholder="e.g. 10" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Delivery Location (Akwa Ibom)</label>
+            <input type="text" id="location" placeholder="e.g. Uyo, Eket, Ikot Ekpene..." />
+          </div>
+          <div class="form-group">
+            <label>Pickup or Delivery?</label>
+            <select id="fulfillment">
+              <option value="">Select...</option>
+              <option value="delivery">Deliver to me</option>
+              <option value="pickup">I'll come pick up</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Additional Notes (Optional)</label>
+            <textarea id="notes" placeholder="Any special requests, preferred date, wholesale enquiry..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitOrder()">Send Order Request</button>
+          <p class="form-note">We'll confirm your order via WhatsApp or call within a few hours. Payment details will be provided on confirmation.</p>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="check">✅</div>
+          <h4>Order Request Sent!</h4>
+          <p>Thank you! We'll reach out to you on <strong id="confirmPhone"></strong> shortly to confirm everything. You can also message us on WhatsApp anytime.</p>
+          <a href="https://wa.me/2349043114041" target="_blank" style="display:inline-block;margin-top:1rem;background:var(--green-deep);color:white;padding:0.6rem 1.5rem;border-radius:2px;text-decoration:none;font-size:0.85rem;font-weight:600;">Open WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="20" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+          <ellipse cx="22" cy="26" rx="9" ry="11" fill="#2d6a4f"/>
+          <ellipse cx="22" cy="18" rx="5" ry="7" fill="#2d6a4f"/>
+          <circle cx="22" cy="12" r="5" fill="#3a7a50"/>
+          <circle cx="24" cy="11" r="1.2" fill="#0a1f12"/>
+          <polygon points="26,12 30,11 26,14" fill="#c9a84c"/>
+          <path d="M19,8 Q21,5 22,8 Q23,4 24,8 Q25,4 26,8 Q24,9 22,9 Q20,9 19,8Z" fill="#c0392b"/>
+        </svg>
+        <div class="brand-name">Faith Farms</div>
+        <p>A family-run poultry farm in Akwa Ibom, raising organic meat birds with love and accountability. Fresh, healthy, and real.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#gallery">Farm Gallery</a></li>
+          <li><a href="#order">Place an Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/2349043114041" target="_blank">WhatsApp: 09043114041</a></li>
+          <li><a href="tel:+2349043114041">Call: 09043114041</a></li>
+          <li><a href="#order">Order Online</a></li>
+          <li><a href="#">Akwa Ibom, Nigeria</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p>© 2024 Faith Farms. All rights reserved. <span>Raised with Care. Eaten with Joy.</span></p>
+      <p>Serving <span>Akwa Ibom</span> with love.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/2349043114041?text=Hello%20Faith%20Farms!%20I'd%20like%20to%20enquire%20about%20your%20chickens." class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .gallery-item, .story-inner, .delivery-option').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  function submitOrder() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const birdType = document.getElementById('birdType').value;
+    const quantity = document.getElementById('quantity').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const fulfillment = document.getElementById('fulfillment').value;
+    const notes = document.getElementById('notes').value.trim();
+
+    if (!fname || !phone || !birdType || !quantity || !location || !fulfillment) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+
+    // Build WhatsApp message
+    const birdLabel = { live: 'Live Birds', dressed: 'Dressed Chicken', both: 'Live & Dressed' }[birdType] || birdType;
+    const fulfillLabel = fulfillment === 'delivery' ? 'Delivery to me' : 'I will pick up';
+    const msg = `Hello Faith Farms! 🐓\n\n*New Order Request*\n\nName: ${fname} ${lname}\nPhone: ${phone}\nBird Type: ${birdLabel}\nQuantity: ${quantity} bird(s)\nLocation: ${location}\nFulfillment: ${fulfillLabel}${notes ? '\nNotes: ' + notes : ''}\n\nPlease confirm this order. Thank you!`;
+
+    // Send to WhatsApp
+    const waURL = `https://wa.me/2349043114041?text=${encodeURIComponent(msg)}`;
+    window.open(waURL, '_blank');
+
+    // Show success
+    document.getElementById('confirmPhone').textContent = phone;
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
